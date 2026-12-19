@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bozor — Marketplace</title>
+<meta name="claude:search" content="Bozor is a multi-vendor marketplace and affiliate commerce storefront in Uzbek, Russian and English. Buyers browse discounted products, chat with sellers, use a cart and copy referral links; sellers add listings with photos and manage discounts and messages. Similar to a small Olx or Uzum-style shop demo.">
+<style>
+/* ===== Design tokens ===== */
+:root{--bg:#f4f6fb;--card:rgba(255,255,255,.88);--tx:#0f172a;--mu:#64748b;--bd:#e2e8f0;--pr:#4f46e5;--ac:#e11d48;--ok:#059669}
+[data-t=dark]{--bg:#0b1020;--card:rgba(24,31,52,.85);--tx:#e5e9f5;--mu:#94a3b8;--bd:#27304d}
+*{box-sizing:border-box}body{margin:0;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);font:15px system-ui,sans-serif;background:var(--bg);color:var(--tx);transition:background .3s,color .3s}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{width:100%;padding:9px 11px;border:1px solid var(--bd);border-radius:10px;background:transparent;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--pr);box-shadow:0 0 0 3px #4f46e533}
+input[type=checkbox]{width:auto}label{font-size:12px;color:var(--mu);display:block}
+.btn{border:0;background:var(--pr);color:#fff;padding:9px 14px;border-radius:10px;cursor:pointer;transition:.2s}.btn:hover{filter:brightness(1.1)}.btn:active{transform:scale(.96)}
+.b2{background:transparent;color:var(--tx);border:1px solid var(--bd)}.btn[disabled]{opacity:.5;pointer-events:none}.dg{color:var(--ac)}
+.wrap{max-width:1150px;margin:auto;padding:14px}.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;backdrop-filter:blur(10px)}
+header{position:sticky;top:0;z-index:20;background:var(--card);backdrop-filter:blur(12px);border-bottom:1px solid var(--bd)}
+header .wrap{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.logo{font-weight:800;font-size:20px;color:var(--pr)}nav{display:flex;gap:4px}nav button{border:0;background:none;padding:8px 12px;border-radius:10px;cursor:pointer;color:var(--tx)}nav .on{background:var(--pr);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.pc{overflow:hidden;cursor:pointer;transition:transform .25s,box-shadow .25s;animation:pop .45s both}.pc:hover{transform:translateY(-6px);box-shadow:0 14px 30px #0002}
+.im{position:relative;aspect-ratio:1;overflow:hidden;background:var(--bd)}.im img{width:100%;height:100%;object-fit:cover;transition:transform .4s}.pc:hover img{transform:scale(1.08)}
+.bd{position:absolute;left:8px;top:8px;background:var(--ac);color:#fff;font-weight:700;font-size:12px;padding:3px 8px;border-radius:8px;animation:pulse 1.8s infinite}
+.pi{padding:11px}.old{text-decoration:line-through;color:var(--mu);font-size:12px}.pr{font-weight:800;color:var(--pr)}.cm{display:inline-block;background:#05966922;color:var(--ok);font-size:11px;padding:2px 6px;border-radius:6px;margin-top:4px}
+.sk{height:260px;border-radius:16px;background:linear-gradient(90deg,var(--bd),var(--card),var(--bd));background-size:200% 100%;animation:sh 1.2s infinite}
+.chip{padding:6px 12px;border-radius:99px;border:1px solid var(--bd);background:none;cursor:pointer}.chip.on{background:var(--pr);color:#fff;border-color:var(--pr)}
+#ov{position:fixed;inset:0;background:#0007;opacity:0;pointer-events:none;transition:.3s;z-index:40}#ov.on{opacity:1;pointer-events:auto}
+.dr{position:fixed;top:0;right:0;height:100%;width:min(420px,100%);background:var(--bg);z-index:50;transform:translateX(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1);padding:18px;overflow:auto;box-shadow:-10px 0 40px #0004}.dr.on{transform:none}
+.md{position:fixed;left:50%;top:50%;width:min(860px,94%);max-height:92vh;overflow:auto;background:var(--bg);border-radius:20px;z-index:50;padding:18px;transform:translate(-50%,-46%) scale(.94);opacity:0;pointer-events:none;transition:.3s}.md.on{transform:translate(-50%,-50%);opacity:1;pointer-events:auto}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:700px){.two{grid-template-columns:1fr}}
+.th{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}.th div{position:relative}.th img{width:56px;height:56px;object-fit:cover;border-radius:8px;cursor:pointer;border:2px solid transparent}.th img.on{border-color:var(--pr)}.th i{position:absolute;right:-4px;top:-4px;background:var(--ac);color:#fff;border-radius:50%;width:18px;height:18px;font-size:11px;text-align:center;cursor:pointer;font-style:normal}
+.gal{position:relative}.gal img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;animation:fade .3s}.gal button{position:absolute;top:50%;background:#0008;color:#fff;border:0;border-radius:50%;width:34px;height:34px;cursor:pointer}
+.msg{max-width:80%;padding:7px 11px;border-radius:14px;margin:4px 0;background:var(--bd);font-size:14px}.msg.me{margin-left:auto;background:var(--pr);color:#fff}
+.drop{border:2px dashed var(--bd);border-radius:14px;padding:16px;text-align:center;color:var(--mu);cursor:pointer;transition:.2s}.drop.ov{border-color:var(--pr);background:#4f46e51a}
+.kpi{padding:14px}.kpi b{font-size:26px;display:block}table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid var(--bd);text-align:left;font-size:14px}
+#tc{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:99}.toast{background:#111827;color:#fff;padding:10px 16px;border-radius:12px;margin-top:8px;animation:pop .3s,fade .3s 2.2s reverse forwards}
+.view{animation:fade .35s}h3{margin:.6em 0 .4em}.mu{color:var(--mu);font-size:13px}.sp{flex:1}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.96)}}@keyframes fade{from{opacity:0}}@keyframes sh{to{background-position:-200% 0}}@keyframes pulse{50%{transform:scale(1.1)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header><div class="wrap"><span class="logo">🛍 Bozor</span><nav id="nav"></nav><div class="row"><button class="btn b2" data-a="cartO" id="cb"></button><button class="btn b2" data-a="setO">⚙</button></div></div></header>
+<main class="wrap" id="view"></main>
+<div id="ov" data-a="close"></div><div class="md" id="pm"></div><aside class="dr" id="cd"></aside><aside class="dr" id="sd"></aside><div id="tc"></div>
+<script>
+"use strict";
+/* ===== i18n dictionary: [uz, ru, en] ===== */
+const L=['uz','ru','en'];
+const D={shop:['Do‘kon','Магазин','Shop'],seller:['Sotuvchi','Продавец','Seller'],aff:['Affiliate','Партнёрка','Affiliate'],search:['Qidirish...','Поиск...','Search...'],all:['Hammasi','Все','All'],
+electronics:['Elektronika','Электроника','Electronics'],fashion:['Moda','Мода','Fashion'],home:['Uy','Дом','Home'],beauty:['Go‘zallik','Красота','Beauty'],sport:['Sport','Спорт','Sport'],
+onlyDisc:['Faqat chegirma','Только скидки','Discounts only'],newest:['Yangi','Новые','Newest'],bigDisc:['Katta chegirma','Большая скидка','Biggest discount'],pLow:['Arzon → qimmat','Дёшево → дорого','Price low → high'],pHigh:['Qimmat → arzon','Дорого → дёшево','Price high → low'],
+empty:['Hech narsa topilmadi','Ничего не найдено','Nothing found'],addCart:['Savatga','В корзину','Add to cart'],buy:['Hozir sotib olish','Купить сейчас','Buy now'],contact:['Sotuvchi bilan aloqa','Связь с продавцом','Contact seller'],
+send:['Yuborish','Отправить','Send'],msgPh:['Xabar yozing...','Напишите сообщение...','Write a message...'],genLink:['Affiliate havola nusxalash','Копировать реф. ссылку','Generate & copy affiliate link'],copied:['Nusxalandi!','Скопировано!','Copied!'],
+cart:['Savat','Корзина','Cart'],total:['Jami','Итого','Total'],checkout:['Buyurtma berish','Оформить заказ','Checkout'],ordered:['Buyurtma qabul qilindi!','Заказ оформлен!','Order placed!'],commPrev:['Taxminiy komissiya','Ожид. комиссия','Est. commission'],
+inStock:['Mavjud','В наличии','In stock'],out:['Tugagan','Нет в наличии','Out of stock'],price:['Narx','Цена','Price'],discount:['Chegirma','Скидка','Discount'],final:['Yakuniy narx','Итоговая цена','Final price'],
+comm:['Komissiya','Комиссия','Commission'],specs:['Xususiyatlar','Характеристики','Specifications'],by:['Sotuvchi','Продавец','Seller'],
+listings:['E’lonlar','Объявления','Total listings'],activeD:['Chegirmalar','Скидки','Active discounts'],inbox:['Xabarlar','Сообщения','Buyer messages'],clicks:['Havola kliklari','Клики по ссылкам','Affiliate clicks'],
+addP:['Mahsulot qo‘shish','Добавить товар','Add product'],editP:['Tahrirlash','Редактировать','Edit product'],title:['Nomi','Название','Title'],category:['Kategoriya','Категория','Category'],brand:['Brend','Бренд','Brand'],
+desc:['Tavsif','Описание','Description'],specPh:['Har qatorda: kalit: qiymat','Каждая строка: ключ: значение','One per line: key: value'],discType:['Chegirma turi','Тип скидки','Discount type'],pct:['Foiz %','Процент %','Percent %'],fix:['Aniq summa','Фикс. сумма','Fixed amount'],
+imgs:['Rasmlarni tashlang yoki bosing','Перетащите или нажмите для загрузки','Drop images or click to upload'],imgUrl:['Rasm URL','URL изображения','Image URL'],add:['Qo‘shish','Добавить','Add'],save:['Saqlash','Сохранить','Save'],cancel:['Bekor qilish','Отмена','Cancel'],
+name:['Ism','Имя','Name'],phone:['Telefon','Телефон','Phone'],tg:['Telegram','Telegram','Telegram'],store:['Do‘kon nomi','Название магазина','Store name'],published:['Chop etildi!','Опубликовано!','Published!'],
+myP:['Mening mahsulotlarim','Мои товары','My products'],del:['O‘chirish','Удалить','Delete'],edit:['Tahrir','Изм.','Edit'],reply:['Javob','Ответ','Reply'],noMsg:['Xabarlar yo‘q','Нет сообщений','No messages'],noImg:['Kamida 1 rasm kerak','Нужно минимум 1 фото','At least 1 image required'],
+link:['Havola','Ссылка','Link'],earn:['Taxminiy daromad','Ожид. доход','Est. earnings'],settings:['Sozlamalar','Настройки','Settings'],lang:['Til','Язык','Language'],cur:['Valyuta','Валюта','Currency'],theme:['Mavzu','Тема','Theme'],
+light:['Yorug‘','Светлая','Light'],dark:['Qorong‘i','Тёмная','Dark'],profile:['Profil','Профиль','Profile'],reset:['Demo ma’lumotlarni tiklash','Сбросить демо-данные','Reset demo data'],sure:['Aniqmi?','Уверены?','Are you sure?'],saved:['Saqlandi','Сохранено','Saved'],
+affInfo:['Har bir mahsulot uchun havola oling va komissiya ishlang.','Получайте ссылку на каждый товар и зарабатывайте комиссию.','Get a link for every product and earn commission.'],you:['Siz','Вы','You'],buyer:['Xaridor','Покупатель','Buyer'],sent:['Yuborildi','Отправлено','Sent']};
+const GEN={d:['Sifatli mahsulot, 12 oy kafolat, tez yetkazib berish.','Качественный товар, гарантия 12 мес., быстрая доставка.','Quality product, 12-month warranty, fast delivery.']};
+const CATS=['electronics','fashion','home','beauty','sport'];
+
+/* ===== Image placeholders (inline SVG, never broken) ===== */
+const ph=(em,h,i)=>{const s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(${h},75%,62%)"/><stop offset="1" stop-color="hsl(${h+45},70%,38%)"/></linearGradient></defs><rect width="600" height="600" fill="url(#g)"/>`+
+ (i==0?`<text x="300" y="380" font-size="260" text-anchor="middle">${em}</text>`:i==1?[[150,200],[450,200],[300,430]].map(p=>`<text x="${p[0]}" y="${p[1]+60}" font-size="140" text-anchor="middle">${em}</text>`).join(''):`<circle cx="300" cy="300" r="210" fill="#fff3"/><text x="300" y="360" font-size="200" text-anchor="middle">${em}</text>`)+`</svg>`;
+ return 'data:image/svg+xml;utf8,'+encodeURIComponent(s)};
+/* ===== Seed data ===== */
+const SEL={s1:{name:'TechZone',phone:'+998901112233',tg:'@techzone'},s2:{name:'Moda Uz',phone:'+998935556677',tg:'@modauz'}};
+const mk=(id,sid,cat,em,h,price,dt,dv,comm,t,brand,specs)=>({id,sid,cat,brand,title:t,desc:GEN.d,price,dt,dv,comm,stock:true,specs:specs.split(';').map(x=>x.split(':')),imgs:[0,1,2].map(i=>ph(em,h,i)),seller:SEL[sid]||null,created:Date.now()-Math.random()*8e8});
+const seedP=()=>[
+mk('p1','s1','electronics','🎧',250,450000,'pct',20,8,['Simsiz quloqchin','Беспроводные наушники','Wireless Earbuds Pro'],'Soundly','Bluetooth:5.3;Battery:30h;ANC:Yes'),
+mk('p2','s1','electronics','⌚',200,890000,'pct',15,10,['Smart soat X2','Умные часы X2','Smart Watch X2'],'Wristo','Display:AMOLED 1.4";Water:5 ATM;GPS:Yes'),
+mk('p3','s2','fashion','👜',20,620000,'pct',30,12,['Charm sumka','Кожаная сумка','Leather Bag'],'Moda Uz','Material:Leather;Color:Brown;Size:30x25 cm'),
+mk('p4','s2','sport','👟',150,540000,'fix',90000,6,['Yugurish krossovkasi','Беговые кроссовки','Running Shoes'],'Stride','Sizes:38-45;Sole:EVA;Weight:280g'),
+mk('p5','me','home','☕',25,1250000,'pct',25,7,['Qahva mashinasi','Кофемашина','Espresso Machine'],'BrewMax','Pressure:15 bar;Tank:1.5L;Power:1450W'),
+mk('p6','me','home','💡',50,180000,'pct',10,9,['Stol lampasi','Настольная лампа','Desk Lamp'],'Lumio','Light:LED 9W;Modes:3;USB:Yes'),
+mk('p7','s2','beauty','🧴',320,120000,'pct',0,15,['Yuz kremi','Крем для лица','Face Cream'],'Glow','Volume:50ml;SPF:30;Type:All skin'),
+mk('p8','s1','sport','🧘',140,150000,'fix',30000,10,['Yoga gilami','Коврик для йоги','Yoga Mat'],'Zenfit','Thickness:6mm;Size:183x61 cm;Material:TPE')];
+const seedS=()=>({lang:'uz',cur:'UZS',dark:false,uid:'u'+Math.random().toString(36).slice(2,8),profile:{name:'Demo Seller',phone:'+998900000000',tg:'@myshop',store:'My Store'},
+ products:seedP(),msgs:[{id:'m1',pid:'p5',from:'buyer',text:'Salom, qora rangi bormi?',ts:Date.now()-36e5}],cart:[],orders:[],clicks:{p5:14,p6:5,p1:9}});
+
+/* ===== State & persistence ===== */
+const K='bozor-single-v1';let S;
+try{S=Object.assign(seedS(),JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){S=seedS()}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){toast('Storage full: use smaller images')}};
+const t=k=>(D[k]||[k,k,k])[L.indexOf(S.lang)];
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const loc=o=>Array.isArray(o)?o[L.indexOf(S.lang)]:o;
+const fin=p=>Math.max(0,p.dt=='pct'?p.price*(1-p.dv/100):p.price-p.dv);
+const dpc=p=>p.price?Math.round((p.price-fin(p))/p.price*100):0;
+const money=n=>S.cur=='USD'?'$'+(n/12500).toFixed(2):Math.round(n).toLocaleString('ru-RU')+' so‘m';
+const sel=p=>p.sid=='me'?{name:S.profile.store+' ('+S.profile.name+')',phone:S.profile.phone,tg:S.profile.tg}:p.seller;
+const toast=m=>{const d=document.createElement('div');d.className='toast';d.textContent=m;$('#tc').append(d);setTimeout(()=>d.remove(),2600)};
+const F={q:'',cat:'',disc:false,sort:'new'};let TAB='shop',CUR=null,GI=0,DRAFT=[],EDIT=null;
+
+/* ===== Affiliate click capture (?ref=userId&product=id) ===== */
+(()=>{const u=new URLSearchParams(location.search),r=u.get('ref'),p=u.get('product');
+ if(r&&p&&!sessionStorage.getItem('ref')){sessionStorage.setItem('ref',p);S.clicks[p]=(S.clicks[p]||0)+1;save()}})();
+
+/* ===== Rendering ===== */
+function render(){document.documentElement.dataset.t=S.dark?'dark':'light';document.documentElement.lang=S.lang;
+ $('#nav').innerHTML=[['shop','shop'],['seller','seller'],['aff','aff']].map(a=>`<button class="${TAB==a[0]?'on':''}" data-a="tab" data-v="${a[0]}">${t(a[1])}</button>`).join('');
+ const n=S.cart.reduce((a,c)=>a+c.q,0);$('#cb').textContent='🛒 '+n;
+ if(TAB=='shop')renderShop();else if(TAB=='seller')renderSeller();else renderAff();
+ renderCart();renderSettings();if(CUR)renderModal()}
+function toolbar(){return `<div class="row" style="margin:6px 0 12px"><input id="fq" style="flex:2;min-width:180px" placeholder="${t('search')}" value="${esc(F.q)}">
+<select id="fs" style="flex:1;min-width:150px">${[['new','newest'],['disc','bigDisc'],['pl','pLow'],['ph','pHigh']].map(o=>`<option value="${o[0]}" ${F.sort==o[0]?'selected':''}>${t(o[1])}</option>`).join('')}</select>
+<label class="row" style="gap:6px"><input type="checkbox" id="fd" ${F.disc?'checked':''}>${t('onlyDisc')}</label></div>
+<div class="row" style="margin-bottom:14px">${['',...CATS].map(c=>`<button class="chip ${F.cat==c?'on':''}" data-a="cat" data-v="${c}">${c?t(c):t('all')}</button>`).join('')}</div>`}
+function renderShop(skel){$('#view').innerHTML=`<div class="view"><div class="card" style="padding:18px;margin-bottom:12px;background:linear-gradient(120deg,#4f46e5,#c026d3);color:#fff"><b style="font-size:18px">🔗 ${t('affInfo')}</b></div>${toolbar()}<div class="grid" id="grid"></div></div>`;
+ if(skel){$('#grid').innerHTML='<div class="sk"></div>'.repeat(8);setTimeout(grid,450)}else grid()}
+function grid(){const g=$('#grid');if(!g)return;let l=S.products.filter(p=>(!F.cat||p.cat==F.cat)&&(!F.disc||dpc(p)>0)&&(loc(p.title)+' '+p.brand).toLowerCase().includes(F.q.toLowerCase()));
+ const s={new:(a,b)=>b.created-a.created,disc:(a,b)=>dpc(b)-dpc(a),pl:(a,b)=>fin(a)-fin(b),ph:(a,b)=>fin(b)-fin(a)}[F.sort];l.sort(s);
+ g.innerHTML=l.length?l.map((p,i)=>`<div class="card pc" style="animation-delay:${i*40}ms" data-a="open" data-v="${p.id}"><div class="im"><img src="${esc(p.imgs[0])}" loading="lazy" alt="">${dpc(p)>0?`<span class="bd">-${dpc(p)}%</span>`:''}${p.stock?'':`<span class="bd" style="background:#111;animation:none">${t('out')}</span>`}</div>
+ <div class="pi"><div style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(loc(p.title))}</div><div class="mu">${esc(p.brand)}</div><div class="pr">${money(fin(p))}</div>${dpc(p)>0?`<div class="old">${money(p.price)}</div>`:''}<span class="cm">${p.comm}% ${t('comm').toLowerCase()}</span></div></div>`).join(''):`<p class="mu">${t('empty')}</p>`}
+
+/* ----- Modal ----- */
+function renderModal(){const p=S.products.find(x=>x.id==CUR);if(!p){closeAll();return}const s=sel(p),th=S.msgs.filter(m=>m.pid==p.id);GI=Math.min(GI,p.imgs.length-1);
+ $('#pm').innerHTML=`<div class="row"><b style="font-size:18px" class="sp">${esc(loc(p.title))}</b><button class="btn b2" data-a="close">✕</button></div><div class="two" style="margin-top:10px"><div>
+ <div class="gal"><img src="${esc(p.imgs[GI])}" alt="">${p.imgs.length>1?`<button style="left:8px" data-a="gal" data-v="-1">‹</button><button style="right:8px" data-a="gal" data-v="1">›</button>`:''}</div>
+ <div class="th">${p.imgs.map((u,i)=>`<img src="${esc(u)}" class="${i==GI?'on':''}" data-a="gset" data-v="${i}" alt="">`).join('')}</div></div>
+ <div><div class="mu">${t(p.cat)} · ${esc(p.brand)} · <b style="color:${p.stock?'var(--ok)':'var(--ac)'}">${p.stock?t('inStock'):t('out')}</b></div>
+ <div class="card" style="padding:12px;margin:10px 0"><div class="row"><span class="mu sp">${t('price')}</span><span class="old">${money(p.price)}</span></div>
+ <div class="row"><span class="mu sp">${t('discount')}</span><span class="dg">-${money(p.price-fin(p))} (${dpc(p)}%)</span></div>
+ <div class="row"><b class="sp">${t('final')}</b><b class="pr" style="font-size:22px">${money(fin(p))}</b></div></div>
+ <p>${esc(loc(p.desc))}</p><h3>${t('specs')}</h3><table>${p.specs.filter(x=>x[0]).map(x=>`<tr><td class="mu">${esc(x[0])}</td><td>${esc(x[1]||'')}</td></tr>`).join('')}</table>
+ <h3>${t('by')}</h3><div class="card" style="padding:10px"><b>${esc(s.name)}</b><div class="mu">${esc(s.phone)} · ${esc(s.tg)}</div><div class="row" style="margin-top:8px"><a class="btn b2" style="text-decoration:none" href="tel:${esc(s.phone)}">📞</a><a class="btn b2" style="text-decoration:none" target="_blank" href="https://t.me/${esc(String(s.tg).replace('@',''))}">✈ Telegram</a></div></div>
+ <div class="row" style="margin-top:12px"><button class="btn b2 sp" data-a="link" data-v="${p.id}">🔗 ${t('genLink')} (${p.comm}%)</button></div>
+ <div class="row" style="margin-top:8px"><button class="btn b2 sp" ${p.stock?'':'disabled'} data-a="add" data-v="${p.id}">${t('addCart')}</button><button class="btn sp" ${p.stock?'':'disabled'} data-a="buy" data-v="${p.id}">${t('buy')}</button></div></div></div>
+ <h3>💬 ${t('contact')}</h3><div id="chat">${th.map(m=>`<div class="msg ${m.from=='buyer'?'me':''}">${esc(m.text)}</div>`).join('')}</div>
+ <div class="row"><input id="ci" class="sp" placeholder="${t('msgPh')}"><button class="btn" data-a="send" data-v="${p.id}">${t('send')}</button></div>`;
+ $('#pm').classList.add('on');$('#ov').classList.add('on')}
+
+/* ----- Cart drawer ----- */
+function renderCart(){const it=S.cart.map(c=>({c,p:S.products.find(p=>p.id==c.id)})).filter(x=>x.p),ref=sessionStorage.getItem('ref');
+ const tot=it.reduce((a,x)=>a+fin(x.p)*x.c.q,0),com=it.filter(x=>x.p.id==ref).reduce((a,x)=>a+fin(x.p)*x.c.q*x.p.comm/100,0);
+ $('#cd').innerHTML=`<div class="row"><h3 class="sp">🛒 ${t('cart')}</h3><button class="btn b2" data-a="close">✕</button></div>`+(it.length?it.map(x=>`<div class="card row" style="padding:8px;margin:8px 0"><img src="${esc(x.p.imgs[0])}" width="52" height="52" style="border-radius:8px;object-fit:cover" alt=""><div class="sp"><div>${esc(loc(x.p.title))}</div><div class="pr">${money(fin(x.p))}</div></div>
+ <button class="btn b2" data-a="q" data-v="${x.p.id}" data-d="-1">−</button><b>${x.c.q}</b><button class="btn b2" data-a="q" data-v="${x.p.id}" data-d="1">+</button></div>`).join('')+
+ `<div class="row" style="margin-top:12px"><b class="sp">${t('total')}</b><b class="pr" style="font-size:20px">${money(tot)}</b></div>${com?`<div class="mu">${t('commPrev')}: ${money(com)}</div>`:''}<button class="btn" style="width:100%;margin-top:12px" data-a="checkout">${t('checkout')}</button>`:`<p class="mu">${t('empty')}</p>`)}
+
+/* ----- Settings drawer ----- */
+function renderSettings(){const pf=S.profile;$('#sd').innerHTML=`<div class="row"><h3 class="sp">⚙ ${t('settings')}</h3><button class="btn b2" data-a="close">✕</button></div>
+ <label>${t('lang')}</label><div class="row">${L.map(l=>`<button class="chip ${S.lang==l?'on':''}" data-a="lang" data-v="${l}">${{uz:'Oʻzbekcha',ru:'Русский',en:'English'}[l]}</button>`).join('')}</div>
+ <label style="margin-top:12px">${t('cur')}</label><div class="row">${['UZS','USD'].map(c=>`<button class="chip ${S.cur==c?'on':''}" data-a="cur" data-v="${c}">${c}</button>`).join('')}</div>
+ <label style="margin-top:12px">${t('theme')}</label><div class="row"><button class="chip ${S.dark?'':'on'}" data-a="theme" data-v="0">☀ ${t('light')}</button><button class="chip ${S.dark?'on':''}" data-a="theme" data-v="1">🌙 ${t('dark')}</button></div>
+ <h3>${t('profile')}</h3>${[['name',pf.name],['phone',pf.phone],['tg',pf.tg],['store',pf.store]].map(f=>`<label>${t(f[0])}<input class="pf" data-k="${f[0]}" value="${esc(f[1])}"></label>`).join('')}
+ <div class="row" style="margin-top:10px"><button class="btn" data-a="savePf">${t('save')}</button><button class="btn b2 dg" data-a="reset">${t('reset')}</button></div>`}
+
+/* ----- Seller dashboard ----- */
+function renderSeller(){const pf=S.profile;$('#view').innerHTML=`<div class="view"><div class="g3" id="kpi"></div><div class="card" style="padding:16px;margin:14px 0"><h3 id="ft" style="margin-top:0"></h3><div class="g3">
+ <label>${t('title')}<input id="pt"></label><label>${t('category')}<select id="pc">${CATS.map(c=>`<option value="${c}">${t(c)}</option>`).join('')}</select></label><label>${t('brand')}<input id="pb"></label>
+ <label>${t('price')} (UZS)<input id="pp" type="number" min="0" value="100000"></label><label>${t('discType')}<select id="pdt"><option value="pct">${t('pct')}</option><option value="fix">${t('fix')}</option></select></label>
+ <label>${t('discount')}<input id="pdv" type="number" min="0" value="0"><input id="pdr" type="range" min="0" max="90" value="0" style="padding:0;margin-top:4px"></label>
+ <label>${t('comm')} %<input id="pcm" type="number" min="0" max="90" value="5"></label><label class="row" style="margin-top:18px;gap:6px"><input id="pst" type="checkbox" checked>${t('inStock')}</label><div id="lv" class="card" style="padding:10px"></div>
+ <label>${t('name')}<input id="pcn" value="${esc(pf.name)}"></label><label>${t('phone')}<input id="pph" value="${esc(pf.phone)}"></label><label>${t('tg')}<input id="ptg" value="${esc(pf.tg)}"></label></div>
+ <div class="two" style="margin-top:10px"><label>${t('desc')}<textarea id="pd" rows="4"></textarea></label><label>${t('specs')}<textarea id="psp" rows="4" placeholder="${t('specPh')}"></textarea></label></div>
+ <div class="drop" id="drop" data-a="pick" style="margin-top:10px">📷 ${t('imgs')}<input type="file" id="pf" accept="image/*" multiple hidden></div>
+ <div class="row" style="margin-top:8px"><input id="pu" class="sp" placeholder="${t('imgUrl')} https://..."><button class="btn b2" data-a="addUrl">${t('add')}</button></div><div class="th" id="thumbs"></div>
+ <div class="row" style="margin-top:12px"><button class="btn" data-a="saveP">${t('save')}</button><button class="btn b2" data-a="clearF">${t('cancel')}</button></div></div>
+ <h3>${t('myP')}</h3><div class="card" style="overflow:auto"><table id="plist"></table></div><h3>💬 ${t('inbox')}</h3><div id="inb"></div></div>`;
+ EDIT?fillForm(EDIT):clearForm();bindDrop();sellerRefresh()}
+function mine(){return S.products.filter(p=>p.sid=='me')}
+function sellerRefresh(){const m=mine(),ids=[...new Set(S.msgs.filter(x=>m.some(p=>p.id==x.pid)).map(x=>x.pid))];
+ $('#kpi').innerHTML=[[t('listings'),m.length],[t('activeD'),m.filter(p=>dpc(p)>0).length],[t('inbox'),S.msgs.filter(x=>x.from=='buyer'&&m.some(p=>p.id==x.pid)).length],[t('clicks'),m.reduce((a,p)=>a+(S.clicks[p.id]||0),0)]].map(k=>`<div class="card kpi"><span class="mu">${k[0]}</span><b>${k[1]}</b></div>`).join('');
+ $('#plist').innerHTML=m.length?m.map(p=>`<tr><td><img src="${esc(p.imgs[0])}" width="44" height="44" style="border-radius:8px;object-fit:cover" alt=""></td><td>${esc(loc(p.title))}<div class="mu">${money(fin(p))}</div></td>
+ <td style="width:110px"><input type="number" min="0" data-qd="${p.id}" value="${p.dv}" title="${p.dt=='pct'?'%':'UZS'}"></td><td><label class="row" style="gap:4px"><input type="checkbox" data-qs="${p.id}" ${p.stock?'checked':''}>${t('inStock')}</label></td>
+ <td><button class="btn b2" data-a="edit" data-v="${p.id}">${t('edit')}</button> <button class="btn b2 dg" data-a="del" data-v="${p.id}">${t('del')}</button></td></tr>`).join(''):`<tr><td class="mu">${t('empty')}</td></tr>`;
+ $('#inb').innerHTML=ids.length?ids.map(id=>{const p=S.products.find(x=>x.id==id);return `<div class="card" style="padding:12px;margin-bottom:10px"><b>${esc(loc(p.title))}</b>${S.msgs.filter(x=>x.pid==id).map(x=>`<div class="msg ${x.from=='seller'?'me':''}">${esc(x.text)}</div>`).join('')}
+ <div class="row"><input class="sp" id="r-${id}" placeholder="${t('reply')}..."><button class="btn" data-a="reply" data-v="${id}">${t('send')}</button></div></div>`}).join(''):`<p class="mu">${t('noMsg')}</p>`}
+function thumbs(){$('#thumbs').innerHTML=DRAFT.map((u,i)=>`<div><img src="${esc(u)}" alt=""><i data-a="rmImg" data-v="${i}">×</i></div>`).join('')}
+function livePrev(){const p={price:+$('#pp').value||0,dt:$('#pdt').value,dv:+$('#pdv').value||0};$('#lv').innerHTML=`<span class="mu">${t('final')}</span><div class="pr" style="font-size:20px">${money(fin(p))}</div><span class="dg">-${dpc(p)}%</span>`}
+function clearForm(){EDIT=null;DRAFT=[];['pt','pb','pd','psp','pu'].forEach(i=>$('#'+i).value='');$('#pp').value=100000;$('#pdv').value=0;$('#pdr').value=0;$('#pcm').value=5;$('#pst').checked=true;$('#pdt').value='pct';$('#pc').value='electronics';$('#ft').textContent=t('addP');thumbs();livePrev()}
+function fillForm(id){const p=S.products.find(x=>x.id==id);if(!p)return;EDIT=id;DRAFT=[...p.imgs];$('#pt').value=loc(p.title);$('#pc').value=p.cat;$('#pb').value=p.brand;$('#pp').value=p.price;$('#pdt').value=p.dt;$('#pdv').value=p.dv;$('#pdr').value=p.dv;$('#pcm').value=p.comm;$('#pst').checked=p.stock;
+ $('#pd').value=loc(p.desc);$('#psp').value=p.specs.map(x=>x.join(': ')).join('\n');const s=sel(p);$('#pcn').value=s.name;$('#pph').value=s.phone;$('#ptg').value=s.tg;$('#ft').textContent=t('editP');thumbs();livePrev();scrollTo({top:0,behavior:'smooth'})}
+function addFiles(fs){[...fs].filter(f=>f.type.startsWith('image/')).forEach(f=>{const r=new FileReader();r.onload=()=>{DRAFT.push(r.result);thumbs()};r.readAsDataURL(f)})}
+function bindDrop(){const d=$('#drop');d.ondragover=e=>{e.preventDefault();d.classList.add('ov')};d.ondragleave=()=>d.classList.remove('ov');d.ondrop=e=>{e.preventDefault();d.classList.remove('ov');addFiles(e.dataTransfer.files)};$('#pf').onchange=e=>{addFiles(e.target.files);e.target.value=''};$('#pf').onclick=e=>e.stopPropagation()}
+function saveProduct(){const v=i=>$('#'+i).value.trim();if(!v('pt'))return $('#pt').focus();if(!DRAFT.length)return toast(t('noImg'));
+ const o={cat:v('pc'),brand:v('pb')||'—',title:v('pt'),desc:v('pd')||v('pt'),price:+v('pp')||0,dt:v('pdt'),dv:+v('pdv')||0,comm:+v('pcm')||0,stock:$('#pst').checked,imgs:[...DRAFT],
+ specs:v('psp').split('\n').filter(Boolean).map(l=>{const i=l.indexOf(':');return i<0?[l,'']:[l.slice(0,i).trim(),l.slice(i+1).trim()]}),seller:{name:v('pcn'),phone:v('pph'),tg:v('ptg')}};
+ if(EDIT){Object.assign(S.products.find(p=>p.id==EDIT),o)}else S.products.unshift({id:'p'+Date.now(),sid:'me',created:Date.now(),...o});
+ save();toast(t('published'));EDIT=null;clearForm();sellerRefresh();grid()}
+
+/* ----- Affiliate tab ----- */
+function renderAff(){$('#view').innerHTML=`<div class="view"><p class="mu">${t('affInfo')}</p><div class="card" style="overflow:auto"><table>${S.products.map(p=>{const c=S.clicks[p.id]||0;return `<tr><td><img src="${esc(p.imgs[0])}" width="44" height="44" style="border-radius:8px;object-fit:cover" alt=""></td><td>${esc(loc(p.title))}<div class="mu">${money(fin(p))}</div></td><td><span class="cm">${p.comm}%</span></td>
+ <td>${c} ${t('clicks').toLowerCase()}<div class="mu">${t('earn')}: ${money(c*.1*fin(p)*p.comm/100)}</div></td><td><button class="btn b2" data-a="link" data-v="${p.id}">🔗 ${t('link')}</button></td></tr>`}).join('')}</table></div></div>`}
+
+/* ===== Actions (event delegation) ===== */
+function closeAll(){CUR=null;['#pm','#cd','#sd','#ov'].forEach(s=>$(s).classList.remove('on'))}
+const refLink=id=>location.href.split(/[?#]/)[0]+'?ref='+S.uid+'&product='+id;
+function copy(txt){(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).catch(()=>{const a=document.createElement('textarea');a.value=txt;document.body.append(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove()});toast(t('copied'))}
+const addCart=id=>{const c=S.cart.find(x=>x.id==id);c?c.q++:S.cart.push({id,q:1});save();render()};
+/* In-page two-step confirmation (published pages block confirm()) */
+let PEND=null;const twice=(k,cb)=>{if(PEND===k){PEND=null;cb()}else{PEND=k;toast(t('sure')+' ↻');setTimeout(()=>{PEND=null},3000)}};
+const A={tab:v=>{TAB=v;closeAll();render()},cat:v=>{F.cat=v;renderShop()},open:v=>{CUR=v;GI=0;renderModal()},close:closeAll,gal:(v,e)=>{const p=S.products.find(x=>x.id==CUR);GI=(GI+ +v+p.imgs.length)%p.imgs.length;renderModal()},gset:v=>{GI=+v;renderModal()},
+ add:v=>{addCart(v);toast(t('addCart')+' ✓')},buy:v=>{addCart(v);CUR=null;$('#pm').classList.remove('on');$('#cd').classList.add('on')},cartO:()=>{$('#cd').classList.add('on');$('#ov').classList.add('on')},setO:()=>{$('#sd').classList.add('on');$('#ov').classList.add('on')},
+ link:v=>copy(refLink(v)),q:(v,e,el)=>{const c=S.cart.find(x=>x.id==v);c.q+=+el.dataset.d;if(c.q<1)S.cart=S.cart.filter(x=>x.id!=v);save();render()},
+ checkout:()=>{const ref=sessionStorage.getItem('ref');const items=S.cart.map(c=>({c,p:S.products.find(p=>p.id==c.id)})).filter(x=>x.p);
+  S.orders.push({id:Date.now(),items:S.cart,total:items.reduce((a,x)=>a+fin(x.p)*x.c.q,0),ref});S.cart=[];save();closeAll();render();toast(t('ordered'))},
+ send:v=>{const i=$('#ci');if(!i.value.trim())return;S.msgs.push({id:'m'+Date.now(),pid:v,from:'buyer',text:i.value.trim(),ts:Date.now()});save();renderModal();$('#chat').lastElementChild?.scrollIntoView();toast(t('sent'))},
+ reply:v=>{const i=$('#r-'+v);if(!i.value.trim())return;S.msgs.push({id:'m'+Date.now(),pid:v,from:'seller',text:i.value.trim(),ts:Date.now()});save();sellerRefresh()},
+ lang:v=>{S.lang=v;save();render()},cur:v=>{S.cur=v;save();render()},theme:v=>{S.dark=v=='1';save();render()},
+ savePf:()=>{document.querySelectorAll('.pf').forEach(i=>S.profile[i.dataset.k]=i.value);save();toast(t('saved'))},reset:()=>twice('reset',()=>{try{localStorage.removeItem(K);sessionStorage.clear()}catch(e){}S=seedS();DRAFT=[];EDIT=null;closeAll();render()}),
+ pick:()=>$('#pf').click(),addUrl:()=>{const u=$('#pu').value.trim();if(!/^https?:\/\//i.test(u))return;const im=new Image();im.onload=()=>{DRAFT.push(u);thumbs();$('#pu').value=''};im.onerror=()=>toast('Image URL error');im.src=u},
+ rmImg:v=>{DRAFT.splice(+v,1);thumbs()},saveP:saveProduct,clearF:clearForm,edit:v=>fillForm(v),del:v=>twice('d'+v,()=>{S.products=S.products.filter(p=>p.id!=v);save();sellerRefresh();grid()})};
+document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el||!A[el.dataset.a])return;if(el.dataset.a=='pick'&&e.target.id=='pf')return;A[el.dataset.a](el.dataset.v,e,el)});
+document.addEventListener('input',e=>{const i=e.target;
+ if(i.id=='fq'){F.q=i.value;grid()}else if(i.id=='fd'){F.disc=i.checked;grid()}else if(i.id=='fs'){F.sort=i.value;grid()}
+ else if(i.id=='pdr'){$('#pdv').value=i.value;livePrev()}else if(['pp','pdv','pdt'].includes(i.id)){if(i.id=='pdv')$('#pdr').value=i.value;livePrev()}
+ else if(i.dataset.qs){S.products.find(p=>p.id==i.dataset.qs).stock=i.checked;save();grid()}});
+document.addEventListener('change',e=>{const i=e.target;if(i.dataset.qd){const p=S.products.find(x=>x.id==i.dataset.qd);p.dv=Math.max(0,+i.value||0);save();sellerRefresh();grid()}});
+document.addEventListener('keydown',e=>{if(e.key=='Escape')closeAll();if(e.key=='Enter'&&e.target.id=='ci')A.send(CUR)});
+renderShop(true);render();
+</script></body></html>
